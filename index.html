@@ -265,11 +265,33 @@
             transform: scale(1) translateY(-8px);
         }
 
+        /* 圖片容器設定 */
         .card-img {
             width: 100%;
-            height: 200px;
+            height: 220px;
             border-radius: 22px 22px 0 0;
+            overflow: hidden;
             display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* 若希望完整顯示整隻娃娃不被裁切，可改為 contain */
+            display: block;
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover .card-img img {
+            transform: scale(1.08);
+        }
+
+        /* 找不到圖片時的備用圖示 */
+        .img-fallback {
+            width: 100%;
+            height: 100%;
             align-items: center;
             justify-content: center;
             font-size: 5rem;
@@ -277,7 +299,7 @@
             transition: transform 0.3s;
         }
 
-        .card:hover .card-img {
+        .card:hover .img-fallback {
             transform: scale(1.1);
         }
 
@@ -432,7 +454,10 @@
             <!-- 產品 1 -->
             <div class="card" data-category="plush" data-quote="我最時髦！咬你一口喔！🦷">
                 <div class="speech-bubble"></div>
-                <div class="card-img bg-1">👹</div>
+                <div class="card-img bg-1">
+                    <img src="images/baddies.jpg" alt="怪辣的系列 Baddies（9吋）" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="img-fallback" style="display: none;">👹</div>
+                </div>
                 <div class="card-content">
                     <span class="card-tag">🏆 2026 得獎冠軍</span>
                     <h3>怪辣的系列 Baddies（9吋）</h3>
@@ -447,7 +472,10 @@
             <!-- 產品 2 -->
             <div class="card" data-category="plush" data-quote="來看我的演唱會吧！🎤">
                 <div class="speech-bubble"></div>
-                <div class="card-img bg-2">⭐</div>
+                <div class="card-img bg-2">
+                    <img src="images/fugg-stars.jpg" alt="Fugg Stars 明星系列 S2" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="img-fallback" style="display: none;">⭐</div>
+                </div>
                 <div class="card-content">
                     <span class="card-tag tag-orange">⭐ 超級巨星</span>
                     <h3>Fugg Stars 明星系列 S2</h3>
@@ -462,7 +490,10 @@
             <!-- 產品 3 -->
             <div class="card" data-category="mini" data-quote="帶我一起去上學吧！🎒">
                 <div class="speech-bubble"></div>
-                <div class="card-img bg-3">🔑</div>
+                <div class="card-img bg-3">
+                    <img src="images/baby-baddies.jpg" alt="小壞蛋鑰匙圈 Baby Baddies" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="img-fallback" style="display: none;">🔑</div>
+                </div>
                 <div class="card-content">
                     <span class="card-tag tag-mint">🔑 隨身好夥伴</span>
                     <h3>小壞蛋鑰匙圈 Baby Baddies</h3>
@@ -477,7 +508,10 @@
             <!-- 產品 4 -->
             <div class="card" data-category="mini" data-quote="不准吃掉我！我是怪獸！🍗">
                 <div class="speech-bubble"></div>
-                <div class="card-img bg-4">🍗</div>
+                <div class="card-img bg-4">
+                    <img src="images/fugg-nuggets.jpg" alt="煩人雞塊盲袋 Fugg Nuggets" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="img-fallback" style="display: none;">🍗</div>
+                </div>
                 <div class="card-content">
                     <span class="card-tag tag-orange">🎁 驚喜盲袋</span>
                     <h3>煩人雞塊盲袋 Fugg Nuggets</h3>
@@ -492,7 +526,10 @@
             <!-- 產品 5 -->
             <div class="card" data-category="limited" data-quote="跳跳跳～我們是雙胞胎！🐰">
                 <div class="speech-bubble"></div>
-                <div class="card-img bg-5">🐰</div>
+                <div class="card-img bg-5">
+                    <img src="images/rabbitacular.jpg" alt="瘋狂兔兔特別版雙入組" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="img-fallback" style="display: none;">🐰</div>
+                </div>
                 <div class="card-content">
                     <span class="card-tag tag-purple">👑 2026 限定版</span>
                     <h3>瘋狂兔兔特別版雙入組</h3>
@@ -507,7 +544,10 @@
             <!-- 產品 6 -->
             <div class="card" data-category="plush" data-quote="看我的超強大肌肉！💪">
                 <div class="speech-bubble"></div>
-                <div class="card-img bg-6">💪</div>
+                <div class="card-img bg-6">
+                    <img src="images/buffies.jpg" alt="肌肉猛男系列 Fuggler Buffies" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="img-fallback" style="display: none;">💪</div>
+                </div>
                 <div class="card-content">
                     <span class="card-tag">🔥 全新登場</span>
                     <h3>肌肉猛男系列 Fuggler Buffies</h3>
