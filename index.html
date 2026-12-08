@@ -7,6 +7,20 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
+    <script>
+        // 自動嘗試多種圖片副檔名 (.jpg -> .png -> .webp -> .jpeg -> 顯示備用圖示)
+        function tryNextExt(img) {
+            const exts = ['.png', '.webp', '.jpeg'];
+            const step = parseInt(img.dataset.step || '0', 10);
+            if (step < exts.length) {
+                img.dataset.step = step + 1;
+                img.src = img.dataset.base + exts[step];
+            } else {
+                img.style.display = 'none';
+                img.nextElementSibling.style.display = 'flex';
+            }
+        }
+    </script>
     <style>
         :root {
             --pink: #ff3b8d;
@@ -201,7 +215,7 @@
 
         .grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
             gap: 2rem;
         }
 
@@ -268,7 +282,7 @@
         /* 圖片容器設定 */
         .card-img {
             width: 100%;
-            height: 220px;
+            height: 230px;
             border-radius: 22px 22px 0 0;
             overflow: hidden;
             display: flex;
@@ -279,7 +293,7 @@
         .card-img img {
             width: 100%;
             height: 100%;
-            object-fit: cover; /* 若希望完整顯示整隻娃娃不被裁切，可改為 contain */
+            object-fit: cover; /* 若想顯示整隻娃娃不被裁切，可改為 contain */
             display: block;
             transition: transform 0.3s ease;
         }
@@ -309,6 +323,9 @@
         .bg-4 { background: linear-gradient(135deg, #ffe7cc, #ffc88a); }
         .bg-5 { background: linear-gradient(135deg, #ead9ff, #d0b3ff); }
         .bg-6 { background: linear-gradient(135deg, #d6ecff, #a3d5ff); }
+        .bg-7 { background: linear-gradient(135deg, #ffd6f6, #f5b0ff); }
+        .bg-8 { background: linear-gradient(135deg, #d6ffea, #a3ffd1); }
+        .bg-9 { background: linear-gradient(135deg, #ffe1d6, #ffb8a3); }
 
         .card-content {
             padding: 1.5rem;
@@ -444,18 +461,18 @@
         <p class="section-subtitle">👇 點一點怪獸卡片，看看牠們會對你說什麼話喔！</p>
 
         <div class="filter-bar">
-            <button class="filter-btn active" data-filter="all">🌟 全部怪獸</button>
+            <button class="filter-btn active" data-filter="all">🌟 全部怪獸 (9款)</button>
             <button class="filter-btn" data-filter="plush">🧸 大隻娃娃 (9吋)</button>
             <button class="filter-btn" data-filter="mini">🎒 書包掛飾＆盲袋</button>
-            <button class="filter-btn" data-filter="limited">👑 限量珍藏組</button>
+            <button class="filter-btn" data-filter="limited">👑 聯名＆限量版</button>
         </div>
 
         <div class="grid">
-            <!-- 產品 1 -->
+            <!-- 產品 01 -->
             <div class="card" data-category="plush" data-quote="我最時髦！咬你一口喔！🦷">
                 <div class="speech-bubble"></div>
                 <div class="card-img bg-1">
-                    <img src="images/baddies.jpg" alt="怪辣的系列 Baddies（9吋）" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <img src="images/01.jpg" data-base="images/01" alt="怪辣的系列 Baddies（9吋）" onerror="tryNextExt(this)">
                     <div class="img-fallback" style="display: none;">👹</div>
                 </div>
                 <div class="card-content">
@@ -469,11 +486,11 @@
                 </div>
             </div>
 
-            <!-- 產品 2 -->
+            <!-- 產品 02 -->
             <div class="card" data-category="plush" data-quote="來看我的演唱會吧！🎤">
                 <div class="speech-bubble"></div>
                 <div class="card-img bg-2">
-                    <img src="images/fugg-stars.jpg" alt="Fugg Stars 明星系列 S2" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <img src="images/02.jpg" data-base="images/02" alt="Fugg Stars 明星系列 S2" onerror="tryNextExt(this)">
                     <div class="img-fallback" style="display: none;">⭐</div>
                 </div>
                 <div class="card-content">
@@ -487,11 +504,11 @@
                 </div>
             </div>
 
-            <!-- 產品 3 -->
+            <!-- 產品 03 -->
             <div class="card" data-category="mini" data-quote="帶我一起去上學吧！🎒">
                 <div class="speech-bubble"></div>
                 <div class="card-img bg-3">
-                    <img src="images/baby-baddies.jpg" alt="小壞蛋鑰匙圈 Baby Baddies" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <img src="images/03.jpg" data-base="images/03" alt="小壞蛋鑰匙圈 Baby Baddies" onerror="tryNextExt(this)">
                     <div class="img-fallback" style="display: none;">🔑</div>
                 </div>
                 <div class="card-content">
@@ -505,11 +522,11 @@
                 </div>
             </div>
 
-            <!-- 產品 4 -->
+            <!-- 產品 04 -->
             <div class="card" data-category="mini" data-quote="不准吃掉我！我是怪獸！🍗">
                 <div class="speech-bubble"></div>
                 <div class="card-img bg-4">
-                    <img src="images/fugg-nuggets.jpg" alt="煩人雞塊盲袋 Fugg Nuggets" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <img src="images/04.jpg" data-base="images/04" alt="煩人雞塊盲袋 Fugg Nuggets" onerror="tryNextExt(this)">
                     <div class="img-fallback" style="display: none;">🍗</div>
                 </div>
                 <div class="card-content">
@@ -523,11 +540,11 @@
                 </div>
             </div>
 
-            <!-- 產品 5 -->
+            <!-- 產品 05 -->
             <div class="card" data-category="limited" data-quote="跳跳跳～我們是雙胞胎！🐰">
                 <div class="speech-bubble"></div>
                 <div class="card-img bg-5">
-                    <img src="images/rabbitacular.jpg" alt="瘋狂兔兔特別版雙入組" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <img src="images/05.jpg" data-base="images/05" alt="瘋狂兔兔特別版雙入組" onerror="tryNextExt(this)">
                     <div class="img-fallback" style="display: none;">🐰</div>
                 </div>
                 <div class="card-content">
@@ -541,11 +558,11 @@
                 </div>
             </div>
 
-            <!-- 產品 6 -->
+            <!-- 產品 06 -->
             <div class="card" data-category="plush" data-quote="看我的超強大肌肉！💪">
                 <div class="speech-bubble"></div>
                 <div class="card-img bg-6">
-                    <img src="images/buffies.jpg" alt="肌肉猛男系列 Fuggler Buffies" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <img src="images/06.jpg" data-base="images/06" alt="肌肉猛男系列 Fuggler Buffies" onerror="tryNextExt(this)">
                     <div class="img-fallback" style="display: none;">💪</div>
                 </div>
                 <div class="card-content">
@@ -554,6 +571,60 @@
                     <p>哇賽！這群牙寶天天都在舉重嗎？擁有誇張大肌肉和呆萌表情，看一眼就讓人笑出來！</p>
                     <div class="card-footer">
                         <span class="price">US$11.97</span>
+                        <span class="tap-hint">點我戳戳看 👆</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 產品 07 -->
+            <div class="card" data-category="plush" data-quote="我會施展搞怪魔法喔！🦄">
+                <div class="speech-bubble"></div>
+                <div class="card-img bg-7">
+                    <img src="images/07.jpg" data-base="images/07" alt="獨角獸牙寶 Fugglercorns（9吋）" onerror="tryNextExt(this)">
+                    <div class="img-fallback" style="display: none;">🦄</div>
+                </div>
+                <div class="card-content">
+                    <span class="card-tag tag-purple">🦄 夢幻搞怪</span>
+                    <h3>獨角獸牙寶 Fugglercorns</h3>
+                    <p>頭上長著閃亮獨角獸角的調皮小怪獸！繽紛的彩虹毛色配上怪怪牙齒，反差萌破表！</p>
+                    <div class="card-footer">
+                        <span class="price">US$11.99</span>
+                        <span class="tap-hint">點我戳戳看 👆</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 產品 08 -->
+            <div class="card" data-category="limited" data-quote="一天又平安的過去了～💥">
+                <div class="speech-bubble"></div>
+                <div class="card-img bg-8">
+                    <img src="images/08.jpg" data-base="images/08" alt="飛天小女警 × 牙寶聯名款" onerror="tryNextExt(this)">
+                    <div class="img-fallback" style="display: none;">⚡</div>
+                </div>
+                <div class="card-content">
+                    <span class="card-tag tag-mint">🤝 超人氣聯名</span>
+                    <h3>飛天小女警 × 牙寶聯名款</h3>
+                    <p>當超可愛的泡泡、花花和毛毛變身成牙齒怪會怎樣？超級搞笑又稀有的夢幻聯名系列！</p>
+                    <div class="card-footer">
+                        <span class="price">US$12.99</span>
+                        <span class="tap-hint">點我戳戳看 👆</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 產品 09 -->
+            <div class="card" data-category="limited" data-quote="聖誕快樂！別偷吃我的餅乾！🎄">
+                <div class="speech-bubble"></div>
+                <div class="card-img bg-9">
+                    <img src="images/09.jpg" data-base="images/09" alt="節日派對系列 Festive Fuggs S2" onerror="tryNextExt(this)">
+                    <div class="img-fallback" style="display: none;">🎄</div>
+                </div>
+                <div class="card-content">
+                    <span class="card-tag tag-orange">🎄 節日特別款</span>
+                    <h3>節日派對系列 Festive Fuggs S2</h3>
+                    <p>戴上聖誕花圈和節日裝扮的牙寶來搗蛋啦！陪你一起過個最特別、最歡樂的派對！</p>
+                    <div class="card-footer">
+                        <span class="price">US$11.99</span>
                         <span class="tap-hint">點我戳戳看 👆</span>
                     </div>
                 </div>
